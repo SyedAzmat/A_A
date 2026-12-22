@@ -31,7 +31,6 @@
       overflow-x: hidden;
     }
 
-    /* subtle grain overlay for cinematic feel */
     body::before {
       content: "";
       position: fixed;
@@ -216,20 +215,21 @@
       margin-bottom: 0.5rem;
     }
 
-    .photo-placeholder {
+    .memory-photo {
       width: 100%;
-      aspect-ratio: 4/3;
-      background: rgba(139, 150, 168, 0.08);
-      border: 1px dashed rgba(139, 150, 168, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--cool-mist);
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      border-radius: 4px;
       margin: 2rem 0;
+      display: block;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .photo-caption {
       text-align: center;
-      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--cool-mist);
+      letter-spacing: 0.06em;
+      margin-top: -1.2rem;
+      margin-bottom: 2.5rem;
     }
 
     .final {
@@ -249,7 +249,6 @@
       color: var(--cool-mist);
     }
 
-    /* music control */
     .music-note {
       position: fixed;
       bottom: 1.5rem;
@@ -273,7 +272,6 @@
 </head>
 <body>
 
-  <!-- Replace the src with your chosen track (warm, restrained, cinematic) -->
   <audio id="bgMusic" loop>
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
@@ -381,24 +379,13 @@
     Just a few real moments<br />
     that still make the miles feel smaller.</p>
 
-    <!-- Replace these placeholders with your actual photos -->
-    <div class="photo-placeholder">
-      [Photo: The day we became us]<br />
-      Soft light · close, quiet
-    </div>
+    <img src="14..jpeg" alt="A quiet moment together" class="memory-photo" />
+    <p class="photo-caption">The day we became us</p>
 
-    <div class="photo-placeholder">
-      [Photo: A little time that was only ours]<br />
-      Islamabad · Best Bakery
-    </div>
+    <img src="WhatsApp Image 2026-12-22 at 12.35.46 AM.jpeg" alt="A little time that was only ours" class="memory-photo" />
+    <p class="photo-caption">A little time that was only ours</p>
 
-    <div class="photo-placeholder">
-      [Photo: Ordinary tenderness]<br />
-      Hotel quiet · hands · the way the light fell
-    </div>
-
-    <p class="soft">The day we became us.<br />
-    A little time that was only ours.</p>
+    <p class="soft">Ordinary moments that still feel warm<br />when I close my eyes.</p>
   </section>
 
   <!-- 04 LETTERS -->
@@ -464,7 +451,6 @@
   </section>
 
   <script>
-    // Fade sections in on scroll
     const sections = document.querySelectorAll('.section');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -476,15 +462,12 @@
 
     sections.forEach(sec => observer.observe(sec));
 
-    // Simple music fade near the end
     const music = document.getElementById('bgMusic');
     const finalSection = document.querySelector('.final');
 
-    // Attempt autoplay (may be blocked by browser — user can tap)
     music.volume = 0.35;
     music.play().catch(() => {});
 
-    // Fade music when final section comes into view
     const musicObserver = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
         let vol = music.volume;
