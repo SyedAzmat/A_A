@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A ♡ A · Our Little Universe</title>
+  <style>
+    :root {
+      --night-ink: #0a0e14;
+      --moonlight: #e7e2d6;
+      --cool-mist: #8b96a8;
+      --warm-paper: #efe8dc;
+      --soft-rose: #c9a9a6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--night-ink);
+      color: var(--moonlight);
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* subtle grain overlay for cinematic feel */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .section {
+      min-height: 100vh;
+      padding: 6rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 720px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2, h3 {
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .hero {
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--cool-mist);
+      max-width: 420px;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    .enter-btn {
+      display: inline-block;
+      border: 1px solid var(--cool-mist);
+      color: var(--moonlight);
+      padding: 0.9rem 2.2rem;
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      font-size: 0.85rem;
+      transition: all 0.4s ease;
+    }
+
+    .enter-btn:hover {
+      background: var(--moonlight);
+      color: var(--night-ink);
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--cool-mist);
+      margin-bottom: 1.8rem;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin-bottom: 1.8rem;
+      line-height: 1.35;
+    }
+
+    p {
+      margin-bottom: 1.4rem;
+      color: var(--moonlight);
+      font-size: 1.05rem;
+    }
+
+    .soft {
+      color: var(--cool-mist);
+      font-size: 0.98rem;
+    }
+
+    .timeline {
+      margin-top: 2.5rem;
+      border-left: 1px solid rgba(139, 150, 168, 0.3);
+      padding-left: 1.8rem;
+    }
+
+    .timeline-item {
+      margin-bottom: 2.2rem;
+    }
+
+    .timeline-item strong {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--soft-rose);
+      margin-bottom: 0.4rem;
+    }
+
+    .creatures {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .creature-btn {
+      background: transparent;
+      border: 1px solid rgba(139, 150, 168, 0.4);
+      color: var(--moonlight);
+      padding: 0.7rem 1.4rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .creature-btn:hover {
+      background: rgba(231, 226, 214, 0.08);
+      border-color: var(--moonlight);
+    }
+
+    .distance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+
+    .distance-side {
+      padding: 1.5rem;
+      border: 1px solid rgba(139, 150, 168, 0.2);
+    }
+
+    .distance-side span {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--cool-mist);
+      margin-bottom: 0.6rem;
+    }
+
+    .letters {
+      display: grid;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .letter-card {
+      border: 1px solid rgba(139, 150, 168, 0.25);
+      padding: 1.6rem;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .letter-card:hover {
+      background: rgba(231, 226, 214, 0.04);
+    }
+
+    .letter-card strong {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--soft-rose);
+      margin-bottom: 0.5rem;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: rgba(139, 150, 168, 0.08);
+      border: 1px dashed rgba(139, 150, 168, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cool-mist);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      margin: 2rem 0;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .final {
+      text-align: center;
+      padding-bottom: 8rem;
+    }
+
+    .final p {
+      font-size: 1.15rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .signature {
+      margin-top: 4rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      color: var(--cool-mist);
+    }
+
+    /* music control */
+    .music-note {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--cool-mist);
+      letter-spacing: 0.1em;
+      z-index: 50;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 4.5rem 1.25rem;
+      }
+      .distance-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Replace the src with your chosen track (warm, restrained, cinematic) -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+  <div class="music-note">music playing · it will fade</div>
+
+  <!-- HERO -->
+  <section class="hero section visible" id="top">
+    <h1 class="hero-title">A ♡ A</h1>
+    <p class="hero-sub">
+      Somewhere between<br />
+      here and home.<br /><br />
+      For Amreen.<br />
+      For the days we got to hold close,<br />
+      and all the days we’re still counting down to.
+    </p>
+    <a href="#story" class="enter-btn">ENTER OUR LITTLE UNIVERSE ↗</a>
+  </section>
+
+  <!-- 01 STORY -->
+  <section class="section" id="story">
+    <div class="section-label">01 — It started with a message</div>
+    <h2 class="section-title">Before we met,<br />we were already<br />finding each other.</h2>
+    
+    <p>Different countries. Different mornings.<br />
+    A conversation that kept finding its way back.<br />
+    WhatsApp first, then Messenger.<br />
+    Words travelled further than we could.</p>
+
+    <p class="soft">And then November came.<br />
+    Suddenly the person on the other side of the screen<br />
+    was standing right in front of me.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <strong>Before November</strong>
+        The messages. Little pieces of everyday life becoming something precious.
+      </div>
+      <div class="timeline-item">
+        <strong>November 2026</strong>
+        The first hello. Our first meeting was on our wedding day. A moment that changed the shape of everything.
+      </div>
+      <div class="timeline-item">
+        <strong>Nov 12 – 28</strong>
+        Sixteen days. Three hotel nights, home, Islamabad and Rawalpindi, then Karachi. Ordinary moments that still feel warm when I close my eyes.
+      </div>
+      <div class="timeline-item">
+        <strong>After the goodbye</strong>
+        Still us. The miles returned. So did the calls, the soft voice notes, and the quiet certainty that we are only waiting.
+      </div>
+    </div>
+  </section>
+
+  <!-- LITTLE FRIENDS -->
+  <section class="section">
+    <div class="section-label">A tiny bit of silly · A whole lot of us</div>
+    <h2 class="section-title">Our little<br />comfort creatures.</h2>
+    
+    <p>They’re here for the days when a hug is too far,<br />
+    when one of us needs a smile,<br />
+    or when being a little ridiculous<br />
+    is exactly what love asks for.</p>
+
+    <div class="creatures">
+      <button class="creature-btn">Send a squishy hug</button>
+      <button class="creature-btn">A tiny kiss</button>
+      <button class="creature-btn">Tell her I miss her</button>
+    </div>
+
+    <p class="soft" style="margin-top: 2.5rem;">P.S. you’re my favourite.</p>
+  </section>
+
+  <!-- 02 DISTANCE -->
+  <section class="section">
+    <div class="section-label">02 — Two places, one feeling</div>
+    <h2 class="section-title">The distance is real.<br />So is the love.</h2>
+    
+    <p>A whole ocean between our everyday lives.<br />
+    But a message, a voice note,<br />
+    or the memory of your smile<br />
+    can make the distance feel a little less enormous.</p>
+
+    <p class="soft" style="letter-spacing: 0.08em; margin-top: 2rem;">
+      ≈ 11,000 km<br />
+      Canada ↔ Pakistan · until we’re together again
+    </p>
+
+    <div class="distance-grid">
+      <div class="distance-side">
+        <span>One side of the world</span>
+        Canada
+      </div>
+      <div class="distance-side">
+        <span>The other side</span>
+        Pakistan
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 MEMORIES -->
+  <section class="section">
+    <div class="section-label">03 — Little moments, kept forever</div>
+    <h2 class="section-title">The days I replay.</h2>
+    
+    <p>Not a perfect collection.<br />
+    Just a few real moments<br />
+    that still make the miles feel smaller.</p>
+
+    <!-- Replace these placeholders with your actual photos -->
+    <div class="photo-placeholder">
+      [Photo: The day we became us]<br />
+      Soft light · close, quiet
+    </div>
+
+    <div class="photo-placeholder">
+      [Photo: A little time that was only ours]<br />
+      Islamabad · Best Bakery
+    </div>
+
+    <div class="photo-placeholder">
+      [Photo: Ordinary tenderness]<br />
+      Hotel quiet · hands · the way the light fell
+    </div>
+
+    <p class="soft">The day we became us.<br />
+    A little time that was only ours.</p>
+  </section>
+
+  <!-- 04 LETTERS -->
+  <section class="section">
+    <div class="section-label">04 — For the moments in between</div>
+    <h2 class="section-title">Open one when<br />you need me.</h2>
+
+    <div class="letters">
+      <div class="letter-card">
+        <strong>For a quiet moment</strong>
+        When you miss me.<br />
+        Something soft to hold onto.
+      </div>
+      <div class="letter-card">
+        <strong>For the heavy days</strong>
+        When you feel lonely.<br />
+        You’re not carrying it alone. I’m still right here.
+      </div>
+      <div class="letter-card">
+        <strong>Before you close your eyes</strong>
+        When you can’t sleep.<br />
+        A quieter thought for tonight. Imagine my hand resting over yours.
+      </div>
+      <div class="letter-card">
+        <strong>A little reminder</strong>
+        When you need a smile.<br />
+        Remember our ridiculous little world. It still exists.
+      </div>
+      <div class="letter-card">
+        <strong>When words aren’t enough</strong>
+        When you need a hug.<br />
+        Close your eyes. Feel the weight of me near you. I’m holding you in every thought.
+      </div>
+      <div class="letter-card">
+        <strong>Back to the beginning</strong>
+        When you remember our wedding.<br />
+        November. The first time the distance disappeared.
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FINAL -->
+  <section class="section final">
+    <div class="section-label">05 — A small thing, from me to you</div>
+    <h2 class="section-title">Close your eyes.<br />Imagine I’m holding you.</h2>
+    
+    <p>No screen can quite do this properly.<br />
+    But until I can,<br />
+    let this be a tiny reminder<br />
+    that you are loved, missed,<br />
+    and kept warm in every quiet hour.</p>
+
+    <p style="margin-top: 3rem; letter-spacing: 0.12em;">SEND ME A VIRTUAL HUG ♡</p>
+
+    <div style="margin-top: 5rem;">
+      <p>Until the next time<br />there is no goodbye.</p>
+      <p style="margin-top: 1.5rem; color: var(--soft-rose);">Just a see you soon, my love.</p>
+    </div>
+
+    <div class="signature">
+      MADE WITH LOVE · FOR MRS. AYAZ
+    </div>
+  </section>
+
+  <script>
+    // Fade sections in on scroll
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach(sec => observer.observe(sec));
+
+    // Simple music fade near the end
+    const music = document.getElementById('bgMusic');
+    const finalSection = document.querySelector('.final');
+
+    // Attempt autoplay (may be blocked by browser — user can tap)
+    music.volume = 0.35;
+    music.play().catch(() => {});
+
+    // Fade music when final section comes into view
+    const musicObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        let vol = music.volume;
+        const fade = setInterval(() => {
+          if (vol > 0.02) {
+            vol -= 0.015;
+            music.volume = vol;
+          } else {
+            clearInterval(fade);
+            music.volume = 0;
+          }
+        }, 180);
+      }
+    }, { threshold: 0.4 });
+
+    musicObserver.observe(finalSection);
+  </script>
+</body>
+</html>
